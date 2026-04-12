@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg-primary: #0A0C10;
+  --color-bg-secondary: #0F1117;
+  --color-bg-tertiary: #151820;
+  --color-bg-elevated: #1A1E28;
+
+  --color-brand-blue: #3D8EF0;
+  --color-brand-blue-glow: rgba(61, 142, 240, 0.4);
+  --color-brand-amber: #F0A832;
+  --color-brand-red: #F04848;
+  --color-brand-green: #32C77A;
+  --color-brand-purple: #8B5CF6;
+  --color-brand-teal: #22D3EE;
+
+  --color-text-primary: #E8ECF4;
+  --color-text-secondary: #8B92A8;
+  --color-text-tertiary: #555D74;
+
+  --border-radius-none: 0px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-primary font-body antialiased selection:bg-brand-blue/30 overflow-hidden h-screen;
+    background-image: 
+      radial-gradient(circle at 2px 2px, rgba(61, 142, 240, 0.03) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-bg-secondary/60 backdrop-blur-xl border border-white/5;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(61, 142, 240, 0.2);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px rgba(240, 72, 72, 0.2);
+  }
+
+  .industrial-border {
+    @apply border-l-4 border-brand-blue;
+  }
+  
+  .side-nav-item {
+    @apply flex items-center px-6 py-3 space-x-3 hover:bg-bg-elevated hover:text-brand-blue transition-all cursor-pointer text-text-secondary font-medium border-l-2 border-transparent;
+  }
+  
+  .side-nav-item.active {
+    @apply text-brand-blue border-brand-blue bg-bg-secondary font-bold;
+  }
+
+  .kpi-card {
+    @apply bg-bg-secondary border border-white/5 rounded-md p-4 transition-all hover:border-brand-blue/30;
+  }
+}
+
+/* Custom Utilities */
+.text-glow {
+  text-shadow: 0 0 8px currentColor;
+}
+
+.animate-pulse-fast {
+  animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}

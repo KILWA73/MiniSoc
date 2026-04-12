@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { background-color: white; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  svg { filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1)); }
+</style>
+</head>
+<body>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clean Light Style Theme -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4285f4" />
+    </marker>
+  </defs>
+
+  <!-- Class: Device -->
+  <rect x="50" y="50" width="200" height="120" rx="8" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" />
+  <rect x="50" y="50" width="200" height="40" rx="8" fill="#4285f4" />
+  <text x="150" y="75" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="white">Device</text>
+  <text x="65" y="110" font-family="Arial" font-size="14" fill="#333">- serialNumber: String</text>
+  <text x="65" y="130" font-family="Arial" font-size="14" fill="#333">- model: String</text>
+  <line x1="50" y1="145" x2="250" y2="145" stroke="#dee2e6" stroke-width="1" />
+  <text x="65" y="165" font-family="Arial" font-size="14" fill="#333">+ maintenance(): void</text>
+
+  <!-- Class: MaintenanceRecord -->
+  <rect x="500" y="50" width="220" height="120" rx="8" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2" />
+  <rect x="500" y="50" width="220" height="40" rx="8" fill="#4285f4" />
+  <text x="610" y="75" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="white">MaintenanceRecord</text>
+  <text x="515" y="110" font-family="Arial" font-size="14" fill="#333">- date: Date</text>
+  <text x="515" y="130" font-family="Arial" font-size="14" fill="#333">- description: String</text>
+
+  <!-- Connection -->
+  <line x1="250" y1="110" x2="490" y2="110" stroke="#4285f4" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)" />
+  <text x="375" y="100" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">1..* manages</text>
+</svg>
+</body>
+</html>

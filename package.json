@@ -1,0 +1,95 @@
+{
+  "name": "minisoc",
+  "description": "MiniSOC desktop and web SOC MVP built with React, FastAPI, and Electron.",
+  "author": "MiniSOC Contributors",
+  "private": true,
+  "version": "1.0.0",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test:backend": "node ./scripts/run-backend-tests.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc && vite build",
+    "desktop:backend:build": "node ./scripts/build-desktop-backend.mjs",
+    "desktop:dev": "concurrently -k \"npm run dev -- --host 127.0.0.1\" \"npm run desktop:start\"",
+    "desktop:start": "wait-on http://127.0.0.1:5173 && cross-env ELECTRON_RENDERER_URL=http://127.0.0.1:5173 electron .",
+    "desktop:build": "npm run build && npm run desktop:backend:build && electron-builder --dir",
+    "desktop:dist": "npm run build && npm run desktop:backend:build && electron-builder",
+    "desktop:smoke": "node scripts/desktop-smoke.mjs",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:electron-config": "node --test electron/config-merge-pure.test.cjs"
+  },
+  "build": {
+    "appId": "local.minisoc.desktop",
+    "productName": "MiniSOC",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist-desktop/minisoc-backend",
+        "to": "backend-runtime"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    }
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.97.0",
+    "@tanstack/react-query-devtools": "^5.97.0",
+    "@types/react-virtualized-auto-sizer": "^1.0.4",
+    "@types/react-window": "^1.8.8",
+    "axios": "^1.15.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.0",
+    "lucide-react": "^0.446.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.14.0",
+    "react-virtualized-auto-sizer": "^2.0.3",
+    "react-window": "^2.2.7",
+    "recharts": "^2.13.0",
+    "rehype-sanitize": "^6.0.0",
+    "tailwind-merge": "^2.5.2",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.1",
+    "@playwright/test": "^1.49.1",
+    "@tailwindcss/vite": "^4.0.0-alpha.31",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^18.3.10",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.25.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.0.0",
+    "jsdom": "^29.0.2",
+    "pptxgenjs": "^4.0.1",
+    "tailwindcss": "next",
+    "typescript": "^5.6.2",
+    "typescript-eslint": "^8.31.1",
+    "vite": "^6.4.2",
+    "vitest": "^4.1.3",
+    "wait-on": "^8.0.5"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "project_metadata": {
+    "title": "Conception et réalisation d'une application de GMAO biomédicale",
+    "author": "Oussama BEN ZEKRI",
+    "institution": "Institut Supérieur des Technologies Médicales de Tunis (ISTMT)",
+    "logo_path": "assets/logo.png",
+    "academic_year": "2012-2013",
+    "supervisors": ["M. Prénom Nom (Encadrant Académique)", "M. Prénom Nom (Encadrant Professionnel)"],
+    "jury_president": "M. Prénom Nom",
+    "jury_members": ["M. Prénom Nom"]
+  },
+  "branding": {
+    "use_arial": true
+  },
+  "front_matter": {
+    "dedication": "À mes chers parents, pour leur soutien inconditionnel et leurs sacrifices...",
+    "acknowledgements": "Je tiens à remercier tout particulièrement mes encadrants pour leurs précieux conseils et leur patience tout au long de ce projet...",
+    "abstract_fr": "Ce projet porte sur la conception et la réalisation d'une application de Gestion de Maintenance Assistée par Ordinateur (GMAO) dédiée au milieu biomédical. L'objectif est d'optimiser le suivi des équipements médicaux et de garantir la sécurité des soins.",
+    "abstract_en": "This project focuses on the design and implementation of a Computer-Aided Maintenance Management (CAMM) application dedicated to the biomedical field. The objective is to optimize the monitoring of medical equipment and ensure the safety of care."
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Introduction Générale",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dans le milieu hospitalier, la gestion de la maintenance des équipements biomédicaux est devenue un enjeu majeur pour la sécurité des patients et l'efficience des soins. La mise en place d'un système de GMAO permet de répondre à ces défis complexes."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Chapitre 1 : Cadre général du projet",
+      "blocks": [
+        {
+          "type": "heading2",
+          "text": "1.1 Présentation de l'organisme d'accueil"
+        },
+        {
+          "type": "paragraph",
+          "text": "Le projet a été réalisé au sein de l'ISTMT, un établissement de santé de référence spécialisé dans la formation technique médicale."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {"text": "Caractéristique", "header": true},
+              {"text": "Description", "header": true}
+            ],
+            [
+              {"text": "Domaine", "header": false},
+              {"text": "Maintenance Biomédicale", "header": false}
+            ],
+            [
+              {"text": "Cible", "header": false},
+              {"text": "Hôpitaux et Cliniques", "header": false}
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Chapitre 2 : Analyse et Spécification des besoins",
+      "blocks": [
+        {
+          "type": "heading2",
+          "text": "2.1 Besoins fonctionnels"
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Gestion de l'inventaire des dispositifs médicaux.",
+            "Planification des maintenances préventives.",
+            "Gestion des demandes d'intervention (DI).",
+            "Édition de rapports statistiques."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Chapitre 3 : Étude Conceptuelle (UML)",
+      "blocks": [
+        {
+          "type": "heading2",
+          "text": "3.1 Architecture du système"
+        },
+        {
+          "type": "paragraph",
+          "text": "Le système repose sur une architecture robuste s'appuyant sur les standards UML pour la modélisation. Le diagramme de classes suivant présente les entités principales de la maintenance biomédicale."
+        },
+        {
+          "type": "diagram",
+          "path": "diagrams/class_diagram.png",
+          "caption": "Figure 3.1 : Diagramme de classes du module de maintenance",
+          "width": 500,
+          "height": 400
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Chapitre 4 : Réalisation",
+      "blocks": [
+        {
+          "type": "heading2",
+          "text": "4.1 Environnement technique"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {"text": "Outil", "header": true},
+              {"text": "Version / Détails", "header": true}
+            ],
+            [
+              {"text": "Langage", "header": false},
+              {"text": "Java 7 (JEE)", "header": false}
+            ],
+            [
+              {"text": "Serveur App", "header": false},
+              {"text": "GlassFish 3.1", "header": false}
+            ],
+            [
+              {"text": "BDD", "header": false},
+              {"text": "MySQL 5.5", "header": false}
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "back_matter": {
+    "conclusion": "Ce stage nous a permis de mettre en pratique nos connaissances théoriques tout en découvrant les réalités du milieu hospitalier. L'application développée répond aux besoins de traçabilité et d'efficacité identifiés lors de l'analyse.",
+    "bibliography": [
+      {
+        "authors": "L. Larman",
+        "title": "UML et les Design Patterns",
+        "publisher": "Pearson Education",
+        "year": "2005"
+      }
+    ],
+    "appendices": [
+      {
+        "title": "Annexe 1 : Glossaire",
+        "content": "GMAO : Gestion de Maintenance Assistée par Ordinateur."
+      }
+    ]
+  },
+  "output_file": "pfe_perfect_rapport.docx"
+}
+

@@ -1,0 +1,17 @@
+structure:
+  - cover
+  - dedice
+  - remerciements
+  - resume
+  - sommaire
+  - liste_figures
+  - liste_tableaux
+  - introduction_generale
+  - chapitre_1: "Cadre général"
+  - chapitre_2: "Analyse et spécification"
+  - chapitre_3: "Étude conceptuelle"
+  - chapitre_4: "Réalisation"
+  - chapitre_5: "Tests et validation"
+  - conclusion
+  - bibliographie
+  - annexes

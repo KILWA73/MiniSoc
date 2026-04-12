@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniSOC Starting</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-a: #030712;
+        --bg-b: #071226;
+        --panel: rgba(9, 18, 38, 0.72);
+        --edge: rgba(96, 165, 250, 0.18);
+        --text: #e5eefc;
+        --muted: #8aa1c7;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(59, 130, 246, 0.22), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.16), transparent 30%),
+          linear-gradient(145deg, var(--bg-a), var(--bg-b));
+        overflow: hidden;
+      }
+
+      .shell {
+        width: min(560px, calc(100vw - 32px));
+        padding: 36px;
+        border: 1px solid var(--edge);
+        border-radius: 24px;
+        background: var(--panel);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 32px 90px rgba(2, 6, 23, 0.45);
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--muted);
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-size: 11px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 40px;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      p {
+        margin: 14px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .status {
+        margin-top: 28px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: rgba(8, 15, 30, 0.62);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .pulse {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 0 var(--accent-soft);
+        animation: pulse 1.8s infinite;
+      }
+
+      .status-label {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #bfdbfe;
+      }
+
+      .footnote {
+        margin-top: 18px;
+        font-size: 12px;
+        color: #7b8dab;
+      }
+
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+        70% { box-shadow: 0 0 0 20px rgba(59, 130, 246, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="shell">
+      <div class="eyebrow">Desktop Security Operations Center</div>
+      <h1>MiniSOC</h1>
+      <p>
+        Initializing the local security runtime, validating the database, and preparing the
+        analyst workspace.
+      </p>
+
+      <div class="status">
+        <div class="status-row">
+          <div class="pulse" aria-hidden="true"></div>
+          <div class="status-label">Starting backend services</div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        First launch may take a little longer while MiniSOC applies local schema migrations and seeds the desktop workspace.
+      </div>
+    </section>
+  </body>
+  </html>

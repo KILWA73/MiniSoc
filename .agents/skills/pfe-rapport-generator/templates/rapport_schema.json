@@ -1,0 +1,55 @@
+{
+  "project_metadata": {
+    "title": "Conception et réalisation d'une application de GMAO biomédicale",
+    "author": "Oussama BEN ZEKRI",
+    "institution": "Institut Supérieur des Technologies Médicales de Tunis (ISTMT)",
+    "logo_path": "assets/logo.png",
+    "academic_year": "2012-2013",
+    "supervisors": ["M. Prénom Nom"],
+    "jury_president": "M. Prénom Nom",
+    "jury_members": ["M. Prénom Nom"]
+  },
+  "branding": {
+    "logo_prompt": "Professional minimalist vector logo for a Biomedical Maintenance Management System, blue and white theme, high resolution",
+    "use_arial": true
+  },
+  "front_matter": {
+    "dedication": "Texte de la dédicace...",
+    "acknowledgements": "Texte des remerciements...",
+    "abstract_fr": "Résumé...",
+    "abstract_en": "Abstract..."
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Introduction Générale",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Texte..."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              {"text": "Caractéristique", "header": true},
+              {"text": "Détails", "header": true}
+            ],
+            [
+              {"text": "Technologie", "header": false},
+              {"text": "Java EE", "header": false}
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "back_matter": {
+    "conclusion": "Conclusion...",
+    "bibliography": [],
+    "appendices": []
+  },
+  "output_file": "pfe_perfect_rapport.docx"
+}
+
+

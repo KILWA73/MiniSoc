@@ -1,0 +1,13 @@
+Structure exacte observée dans ton PFE 2013 (BEN ZEKRI Oussama – GMAO biomédicale) :
+- Page de garde
+- Dédicace
+- Remerciements
+- Sommaire
+- Liste des figures
+- Liste des tableaux
+- Introduction générale (2 pages)
+- Chapitre 1 : Cadre général de la maintenance + GMAO
+- Chapitre 2 : Analyse et spécification
+- Chapitre 3 : Étude conceptuelle (UML complet)
+- Chapitre 4 : Réalisation (architecture 3-tiers, Glassfish, interfaces)
+- Conclusion générale

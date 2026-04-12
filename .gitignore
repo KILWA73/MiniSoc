@@ -1,0 +1,16 @@
+.env
+backend/.env
+backend/.venv/
+dist/
+release/
+node_modules/
+backend/.desktop-build/
+backend/build-desktop/
+backend/dist-desktop/
+backend/minisoc.db
+backend/*check.db*
+backend/.pytest_cache/
+__pycache__/
+backend/app/__pycache__/
+test-results/
+playwright-report/

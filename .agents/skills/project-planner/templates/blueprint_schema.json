@@ -1,0 +1,20 @@
+{
+  "project_name": "Example Project",
+  "version": "1.0.0",
+  "description": "Brief description of the project.",
+  "tech_stack": {
+    "frontend": [],
+    "backend": [],
+    "database": [],
+    "infrastructure": []
+  },
+  "phases": [
+    {
+      "name": "Phase 1: Discovery",
+      "tasks": [
+        { "id": "T1", "task": "Requirement Gathering", "duration": "1 week" }
+      ]
+    }
+  ],
+  "milestones": []
+}

@@ -1,0 +1,659 @@
+001: MINIGUARD SOC PLATFORM
+002: Rapport de Comparaison & Analyse Complète
+003: Blueprint Réel vs. Projet PFE Développé en Session
+004: Projet de Fin d'Études — Formation Cybersécurité & SOC — 2025
+005: Avril 2026
+006: 1. Résumé Exécutif
+007: Ce rapport compare deux versions du projet SOC développées en parallèle : le Blueprint Réel (MINISOC_COMPLETE_BLUEPRINT.md — code inspecté directement) et le Projet PFE développé étape par étape dans cette conversation (MiniGuard v2.0).
+008: La conclusion principale : les deux projets sont complémentaires et non concurrents. Le Blueprint Réel est architecturalement supérieur (vrai backend Python, Electron, base de données, RBAC réel). Le Projet PFE est visuellement plus riche, plus innovant sur l'UI/UX, et couvre des aspects de la pipeline SIEM (Filebeat, Logstash, OpenSearch templates) que le réel n'a pas encore.
+009: 
+010: Scores Globaux par Dimension
+011: Dimension
+012: Blueprint Réel
+013: Projet PFE (Session)
+014: Vainqueur
+015: Architecture backend
+016: 95/100 — FastAPI structuré, layering réel
+017: 62/100 — Express monolithique, in-memory
+018: AVANTAGE RÉEL
+019: Sécurité & Auth
+020: 88/100 — bcrypt, JWT réel, RBAC DB
+021: 28/100 — auth hardcodée, clé API exposée
+022: AVANTAGE RÉEL
+023: Base de données
+024: 90/100 — PostgreSQL + SQLite + Alembic
+025: 15/100 — in-memory uniquement
+026: AVANTAGE RÉEL
+027: UI/UX Design
+028: 65/100 — fonctionnel, standard
+029: 88/100 — Classified Terminal distinctif
+030: AVANTAGE PFE
+031: Pipeline SIEM
+032: 40/100 — OpenSearch partial, Wazuh stub
+033: 75/100 — Filebeat + Logstash + templates complets
+034: AVANTAGE PFE
+035: Tests
+036: 82/100 — 8 fichiers test (backend + frontend)
+037: 35/100 — 3 fichiers (src/ seulement)
+038: AVANTAGE RÉEL
+039: Desktop App
+040: 90/100 — Electron + PyInstaller + NSIS
+041: 0/100 — web uniquement
+042: AVANTAGE RÉEL
+043: Documentation
+044: 80/100 — README + blueprint code-based
+045: 95/100 — blueprint 1673 lignes + guide JSX
+046: AVANTAGE PFE
+047: Fonctionnalités SOC
+048: 78/100 — incidents, audit logs, notes
+049: 82/100 — enrichissement IP, MITRE, auto-analyse
+050: ÉGAUX
+051: Faisabilité jury PFE
+052: 70/100 — difficile à démontrer
+053: 90/100 — démo visuelle impressionnante
+054: AVANTAGE PFE
+055: 
+056: 
+057: 2. Présentation des Deux Projets
+058: 2.1 Blueprint Réel — MINISOC_COMPLETE_BLUEPRINT.md
+059: Le Blueprint Réel documente un projet MiniSOC inspecté directement depuis le codebase C:\MiniSOC, daté du 11 avril 2026. C'est un produit MVP complet à trois modes d'exécution :
+060: Web Development Mode : React + FastAPI + PostgreSQL en processus séparés
+061: Desktop Development Mode : Electron + Vite + FastAPI source
+062: Packaged Desktop Mode : .exe NSIS installer, backend PyInstaller bundlé, SQLite auto-géré
+063: 
+064: 2.2 Projet PFE (Session) — MiniGuard v2.0
+065: Le Projet PFE a été développé progressivement dans cette conversation. Il se compose de deux codebases parallèles (platform/ et src/) jamais fusionnées, d'un design system distinctif (Classified Terminal), et d'une documentation étendue avec blueprint 22 sections + guide interactif JSX + prompt Google AI Studio.
+066: 
+067: 
+068: 3. Analyse Comparative Architecture
+069: 3.1 Backend — Vainqueur : Blueprint Réel
+070: Aspect
+071: Blueprint Réel
+072: Projet PFE (Session)
+073: Framework
+074: FastAPI avec uvicorn
+075: Express.js (server.ts 543 lignes)
+076: Structure
+077: routes / services / repositories / models / schemas
+078: Monolithique — tout dans server.ts
+079: État de l'app
+080: PostgreSQL / SQLite via SQLAlchemy
+081: In-memory (lost on restart)
+082: Migrations DB
+083: Alembic — 1 migration baseline
+084: Aucune
+085: Modèles ORM
+086: Role, User, Alert, Incident, IncidentNote, AIConversation, AuditLog
+087: Aucun
+088: Validation entrées
+089: Pydantic schemas sur chaque route
+090: Aucune
+091: Gestion erreurs
+092: HTTPException domain-specific 401/403/404/409
+093: console.error + crash
+094: Logging
+095: Basique mais présent
+096: console.log uniquement
+097: Rate limiting
+098: slowapi — login 5/minute
+099: Aucun
+100: Health check
+101: GET /health — mode + db + statuts
+102: GET /api/health — status:ok
+103: WebSocket
+104: Event invalidation-based, auth token requis
+105: Socket.io, alertes simulées
+106: Startup
+107: desktop_entry.py — migrations + seed auto
+108: npm run dev — rien d'automatique
+109: 
+110: 
+111: 3.2 Frontend — Vainqueur : Partagé
+112: Aspect
+113: Blueprint Réel
+114: Projet PFE (Session)
+115: Routing
+116: React Router v6 + BrowserRouter/HashRouter dual
+117: React Router (src/) + Tab-state (platform/)
+118: State management
+119: TanStack Query (server data) + Zustand (local)
+120: Zustand uniquement
+121: Auth guard
+122: AuthGuard + RoleGuard (admin/analyst/viewer)
+123: AuthGuard (src/) mais auth hardcodée
+124: Realtime
+125: Cache invalidation via WS events
+126: Socket.io push + DOM toast injection
+127: Virtualisation
+128: react-window + react-virtualized-auto-sizer
+129: Aucune
+130: AI output sécurité
+131: rehype-sanitize sur le markdown
+132: react-markdown sans sanitize
+133: Design system
+134: Fonctionnel, standard, sobre
+135: Classified Terminal — IBM Plex Mono, #00ff88
+136: Composants UI
+137: KPICard, ThreatBadge, AlertDetailPanel...
+138: Badge, Button, Card, MitreBadge, StatusBar...
+139: Pages actives
+140: /dashboard /alerts /incidents /ai /users /admin
+141: 7 tabs: dashboard, alerts, network, agent, analysis, users, admin
+142: Commandes palette
+143: CommandPalette.tsx — présent
+144: Absent
+145: Runtime banner
+146: RuntimeBanner — mode dégradé visible
+147: StatusBar — temps + alertes
+148: 
+149: 
+150: 4. Analyse Comparative Sécurité
+151: Vainqueur écrasant : Blueprint Réel
+152: Dimension sécurité
+153: Blueprint Réel
+154: Projet PFE (Session)
+155: Criticité
+156: Authentification
+157: Réelle — bcrypt + JWT signé SECRET_KEY
+158: Hardcodée — isAuthenticated: true
+159: CRITIQUE
+160: Hachage mots de passe
+161: bcrypt avec rejet >72 bytes
+162: Comparaison plaintext admin/admin
+163: CRITIQUE
+164: JWT tokens
+165: Signés avec exp + sub + role, vérifiés serveur
+166: Strings 'mock-jwt-token-admin'
+167: CRITIQUE
+168: Vérification JWT
+169: Middleware read_current_user() sur chaque route
+170: Aucune vérification backend
+171: CRITIQUE
+172: Clé API IA exposée
+173: Toujours côté serveur FastAPI
+174: GEMINI_API_KEY dans bundle JS frontend
+175: CRITIQUE
+176: RBAC
+177: admin / analyst / viewer, vérifié DB
+178: admin / analyst, non vérifié
+179: HAUTE
+180: CORS
+181: FRONTEND_URL whitelist
+182: origin: '*'
+183: HAUTE
+184: Rate limiting
+185: slowapi — login 5/min
+186: Aucun
+187: HAUTE
+188: Validation entrées
+189: Pydantic schémas stricts
+190: Aucune
+191: HAUTE
+192: Headers sécurité
+193: Middleware CORS présent
+194: Helmet.js absent
+195: MOYENNE
+196: Secrets desktop
+197: JSON plain — point faible connu
+198: Variables d'environnement
+199: MOYENNE
+200: Sanitize output IA
+201: rehype-sanitize activé
+202: react-markdown non sanitizé
+203: MOYENNE
+204: Logs inactifs rejetés
+205: is_active vérifié au login
+206: Non implémenté
+207: MOYENNE
+208: 
+209: 
+210: 5. Analyse Comparative Base de Données
+211: Vainqueur : Blueprint Réel — Avantage décisif
+212: Le Blueprint Réel possède un vrai modèle de données persisté. Le Projet PFE n'a aucune persistance — tout est perdu à chaque redémarrage du serveur.
+213: 
+214: Entité
+215: Blueprint Réel
+216: Projet PFE (Session)
+217: Role
+218: Table SQLAlchemy — id, name, description
+219: Hardcodé dans token
+220: User
+221: Table — email, hashed_password, is_active, role_id
+222: Objet en mémoire (2 comptes)
+223: Alert
+224: Table — projection locale OpenSearch, status, assignee_id, incident_id
+225: Array in-memory — perdu au restart
+226: Incident
+227: Table — lifecycle complet, closed_at, source_alert_id
+228: Array in-memory partiel
+229: IncidentNote
+230: Table — body, author_id, incident_id
+231: Non implémenté
+232: AIConversation
+233: Table — persisté par échange AI, context_type, model
+234: Non persisté
+235: AuditLog
+236: Table — action, entity_type, user_id, details JSON
+237: Non implémenté
+238: Migrations
+239: Alembic — 1 baseline migration
+240: Aucune
+241: Multi-mode DB
+242: PostgreSQL (web) + SQLite (desktop) — même code
+243: Aucune base de données
+244: Indexes
+245: Basiques sur PK/FK
+246: N/A
+247: MITRE tags
+248: JSON text dans alerts.mitre_tags
+249: Array JSON dans Zustand store
+250: 
+251: 
+252: 6. Analyse Comparative Tests
+253: Vainqueur : Blueprint Réel — Coverage significativement supérieure
+254: Fichier de test
+255: Quoi est testé
+256: Projet
+257: Framework
+258: test_auth_api.py
+259: Login, /me, utilisateur inactif, token
+260: Réel
+261: unittest + httpx
+262: test_workflow_api.py
+263: Alerts sync, assign, convert-to-incident, notes, close
+264: Réel
+265: unittest + httpx
+266: test_validation.py
+267: Secret placeholder, RBAC viewer/admin blocks
+268: Réel
+269: unittest + httpx
+270: test_opensearch_service.py
+271: Fallback mock alerts quand OS indisponible
+272: Réel
+273: unittest + httpx
+274: test_support.py
+275: Utilitaires de test — DB in-memory SQLite
+276: Réel
+277: unittest
+278: ThreatBadge.test.tsx
+279: Labels, aria, pulse, size variants
+280: Les DEUX
+281: Vitest + RTL
+282: useLiveAlerts.test.ts
+283: Interval, cleanup, timer, unique IDs
+284: Les DEUX
+285: Vitest
+286: useSOCStore.test.ts
+287: addAlert, markAllRead, toasts
+288: Les DEUX
+289: Vitest
+290: Tests MVP pages
+291: DashboardPage, AlertsPage, IncidentsPage, AIPage
+292: AUCUN
+293: MANQUANT
+294: Tests E2E Playwright
+295: Flows login → dashboard → logout
+296: AUCUN
+297: MANQUANT
+298: Tests API PFE (server.ts)
+299: Endpoints Express 23 routes
+300: AUCUN
+301: MANQUANT
+302: Tests Python PFE
+303: log_normaliser.py, auto_analyser.py
+304: AUCUN
+305: MANQUANT
+306: 
+307: Note : Le Blueprint Réel a 5 fichiers de tests backend couvrant les flux critiques. Le Projet PFE a seulement 3 fichiers de tests partagés (src/ uniquement) couvrant des utilitaires UI. Aucun des deux n'a de tests E2E automatisés.
+308: 
+309: 
+310: 7. Inventaire Comparatif des Fonctionnalités
+311: 7.1 Ce que le Blueprint Réel a et que le PFE n'a PAS
+312:   AVANTAGES EXCLUSIFS DU BLUEPRINT RÉEL
+313: ● Electron desktop app (packaged .exe)  — Un vrai installeur NSIS — l'utilisateur clique, ça démarre
+314: ● PyInstaller — backend Python bundlé  — Aucun Python requis sur la machine utilisateur
+315: ● PostgreSQL + SQLite dual-mode  — Persistance réelle — état survivé au redémarrage
+316: ● Alembic migrations  — Schema versionné, rollback possible
+317: ● AuditLog table persistée  — Traçabilité de toutes les actions admin
+318: ● AIConversation persistée en DB  — Historique des échanges IA conservé
+319: ● IncidentNote avec auteur  — Notes d'analyste sur incidents
+320: ● bcrypt + JWT réel + RBAC DB-backed  — Sécurité de niveau production
+321: ● TanStack Query  — Gestion cache, invalidation, polling — plus robuste que Zustand seul
+322: ● react-window virtualisation  — Table de 10 000 alertes sans lag
+323: ● rehype-sanitize sur output IA  — Protection XSS dans le chat IA
+324: ● CommandPalette  — Navigation keyboard-first dans l'app
+325: ● RuntimeBanner mode dégradé  — L'utilisateur voit si OpenSearch est down
+326: ● HashRouter desktop + BrowserRouter web  — Dual-mode routing adaptatif
+327: ● slowapi rate limiting  — Login limité 5/min
+328: ● Alert → Incident convert-to-incident API  — Lien alert-incident en base, pas en mémoire
+329: ● Health check détaillé (/api/runtime/status)  — Mode, DB type, statut services
+330: ● Splash screen Electron  — UX desktop professionnelle au démarrage
+331: ● Single-instance Electron lock  — Pas de double démarrage accidentel
+332: ● 5 fichiers de tests backend  — Coverage auth, workflow, validation, OpenSearch
+333: 
+334: 
+335: 7.2 Ce que le Projet PFE a et que le Blueprint Réel n'a PAS
+336:   AVANTAGES EXCLUSIFS DU PROJET PFE
+337: ● Classified Terminal design system  — IBM Plex Mono + #00ff88 + border-radius:0 — mémorable au jury
+338: ● StatusBar fixe en bas  — Signal desktop : heure + SIEM + compteur alertes
+339: ● Boot log animation sur login  — Séquence type terminal — impressionne
+340: ● IP Enrichment Panel complet  — VT score + AbuseIPDB % + TOR badge + MITRE cards
+341: ● MITRE ATT&CK badges sur incidents  — T-codes violets, liens vers attack.mitre.org
+342: ● Auto-analyse IA planifiée (5 min)  — auto_analyser.py — rapports sans action analyste
+343: ● Filebeat configuration complète  — 6 sources (auth, syslog, suricata, docker, web, wazuh)
+344: ● Logstash normalisation pipeline  — soc-normalise.conf — 4 types de logs, GeoIP, dual output
+345: ● OpenSearch index templates  — Types ip, geo_point, keyword corrects
+346: ● Log normaliser Python  — Détection type auto, extraction IP/user, auto-classifier
+347: ● Quick Actions manager  — CRUD boutons raccourci IA depuis Admin
+348: ● AI Config editor admin  — Prompt system, temperature, modèle par défaut
+349: ● 3 design variants  — Classified Terminal + Cyber Noir + Brutalist Military
+350: ● Blueprint 22 sections (1673 lignes)  — Document technique complet pour le jury
+351: ● Guide interactif JSX  — Guide cliquable avec prompts copy-paste intégrés
+352: ● Google AI Studio prompt (853 lignes)  — Context complet pour continuer avec Gemini
+353: ● Framer Motion stagger animations  — Dashboard avec reveals échelonnés
+354: ● AgentPage 3 panneaux  — Gauche: modèles+actions, Centre: chat, Droite: context alertes
+355: ● DOM toast injection  — Notifications sans re-render React via DOM direct
+356: ● docker-compose SIEM complet  — 8 services : Wazuh, OpenSearch, Suricata, Logstash, Filebeat, Ollama, Grafana
+357: 
+358: 
+359: 
+360: 8. Fonctionnalités Communes aux Deux Projets
+361: Fonctionnalité
+362: Blueprint Réel
+363: Projet PFE
+364: Niveau implémentation
+365: Dashboard KPIs
+366: ✓ API-driven, timeline, top sources
+367: ✓ Recharts, 5 widgets, mock data
+368: ÉGAUX
+369: Page Alertes
+370: ✓ Poll 10s, filters, assign, convert
+371: ✓ Filtre, table, enrichissement IP
+372: ÉGAUX
+373: Page Incidents
+374: ✓ Kanban 3 colonnes, notes, close
+375: ✓ Liste basique, CRUD
+376: RÉEL SUPÉRIEUR
+377: AI Chat général
+378: ✓ Chat + analyze-alert + analyze-incident
+379: ✓ 3 modèles, quick actions, context alertes
+380: PFE SUPÉRIEUR
+381: Page Admin
+382: ✓ Users, audit logs, desktop config
+383: ✓ Modules CRUD, quick actions, AI config
+384: ÉGAUX
+385: Page Utilisateurs
+386: ✓ Création, update, role, reset mdp
+387: ✓ Affichage, sessions
+388: RÉEL SUPÉRIEUR
+389: Multi-modèle IA
+390: ✓ Groq / Gemini / Ollama / Mock
+391: ✓ Groq / Gemini / Ollama fallback chain
+392: ÉGAUX
+393: WebSocket
+394: ✓ Auth, invalidation cache
+395: ✓ Socket.io, toasts DOM, live alerts
+396: ÉGAUX
+397: AuthGuard
+398: ✓ Réel, vérification serveur
+399: ✓ Partiel (src/), bypass (platform/)
+400: RÉEL SUPÉRIEUR
+401: ThreatBadge component
+402: ✓ 8 tests, aria, pulse
+403: ✓ 8 tests, aria, pulse
+404: ÉGAUX
+405: OpenSearch intégration
+406: ✓ Sync alerts, fallback mock
+407: ✓ Service + templates
+408: RÉEL SUPÉRIEUR
+409: Wazuh intégration
+410: ✓ Status + module config
+411: ✓ Config docker-compose + agent script
+412: ÉGAUX
+413: 3 rôles utilisateurs
+414: ✓ admin / analyst / viewer
+415: ✓ admin / analyst
+416: RÉEL SUPÉRIEUR
+417: Theme toggle
+418: N/A (pas de toggle doc)
+419: ✓ dark/light avec localStorage
+420: PFE SUPÉRIEUR
+421: 
+422: 
+423: 9. Lacunes Critiques Identifiées
+424: 9.1 Lacunes du Projet PFE (à corriger avant jury)
+425: Bug #
+426: Problème
+427: Sévérité
+428: Correction
+429: BUG-001
+430: Clé API Gemini exposée dans le bundle JS frontend (api.ts:70)
+431: CRITIQUE
+432: Déplacer dans server.ts
+433: BUG-002
+434: isAuthenticated: true hardcodé dans useStore.ts
+435: CRITIQUE
+436: Supprimer, utiliser AuthGuard réel
+437: BUG-003
+438: JWT = strings 'mock-jwt-token-admin' non signés
+439: CRITIQUE
+440: Utiliser jsonwebtoken + SECRET_KEY
+441: BUG-004
+442: Pas de vérification JWT côté backend
+443: CRITIQUE
+444: Ajouter middleware requireAuth
+445: BUG-005
+446: Comparaison plaintext des mots de passe
+447: CRITIQUE
+448: bcrypt (voir Blueprint Réel)
+449: BUG-006
+450: Fichiers fix_*.cjs dans le repo
+451: HAUTE
+452: Supprimer immédiatement (git rm)
+453: BUG-007
+454: Deux codebases incompatibles (platform/ vs src/)
+455: HAUTE
+456: Merger sur architecture src/
+457: BUG-008
+458: State in-memory perdu au restart
+459: HAUTE
+460: SQLite (better-sqlite3 déjà en deps!)
+461: BUG-009
+462: better-sqlite3 en deps mais jamais utilisé
+463: MOYENNE
+464: L'utiliser ou le supprimer
+465: BUG-010
+466: model: 'gemini-3-flash-preview' invalide
+467: BASSE
+468: Corriger en 'gemini-1.5-flash'
+469: BUG-011
+470: GeoIPMap avec données statiques
+471: BASSE
+472: Dériver des IPs d'alertes réelles
+473: BUG-012
+474: StatusBar hardcode 'WAZUH OK'
+475: BASSE
+476: Lire /api/health réellement
+477: 
+478: 9.2 Lacunes du Blueprint Réel (reconnues dans le document)
+479: Lacune
+480: Impact
+481: Recommandation blueprint
+482: Desktop config en JSON plain — SECRET_KEY + mdp exposés
+483: Sécurité desktop
+484: OS-backed secure store
+485: ollama_base_url éditable dans UI mais ignoré par AIService
+486: Bug fonctionnel connu
+487: Connecter la config au service
+488: Pas de refresh token / rotation
+489: Sécurité sessions
+490: Implémenter refresh token
+491: Token dans sessionStorage (XSS risk)
+492: Sécurité
+493: Considérer httpOnly cookie
+494: Pages legacy src/pages/ toujours présentes
+495: Confusion codebase
+496: Supprimer ou isoler
+497: useSOCStore partiellement legacy
+498: Complexité
+499: Simplifier / séparer
+500: Pas de tests E2E automatisés
+501: Quality gap
+502: Playwright
+503: Logging non structuré
+504: Observabilité
+505: pino ou structlog
+506: Wazuh intégration superficielle
+507: Fonctionnel
+508: Implémenter vraie ingestion
+509: Pas de wizard first-run desktop
+510: UX desktop
+511: Écran setup initial
+512: CORS sans CSP headers
+513: Sécurité
+514: Helmet.js ou équivalent
+515: Pas de CI/CD pipeline documenté
+516: DevOps
+517: GitHub Actions
+518: 
+519: 
+520: 10. Plan de Fusion — Meilleur des Deux Mondes
+521: La stratégie optimale est de fusionner les deux projets pour créer MiniGuard v3.0 : la rigueur technique du Blueprint Réel + l'innovation UI/UX du Projet PFE.
+522: 
+523: 10.1 Ce qu'on prend du Blueprint Réel
+524: Architecture backend : routes / services / repositories / models / schemas
+525: FastAPI + Pydantic pour tous les endpoints
+526: SQLAlchemy + Alembic + SQLite (desktop) / PostgreSQL (web)
+527: bcrypt + JWT réel + middleware auth + RBAC DB
+528: TanStack Query pour les données serveur
+529: rehype-sanitize sur l'output IA
+530: 5 fichiers de tests backend (porter vers le projet)
+531: react-window pour la virtualisation des tables d'alertes
+532: AlertDetailPanel avec assign/convert-to-incident
+533: AuditLog persisté + IncidentNote
+534: Electron desktop optionnel (post-jury)
+535: 
+536: 10.2 Ce qu'on prend du Projet PFE
+537: Classified Terminal design system complet (IBM Plex Mono, #00ff88, radius:0)
+538: StatusBar fixe en bas — signal desktop essentiel
+539: IP Enrichment Panel (VT + AbuseIPDB + MITRE + Ask AI)
+540: MITRE ATT&CK badges sur incidents avec liens
+541: Auto-analyse IA planifiée (auto_analyser.py, 5 min interval)
+542: Pipeline SIEM : Filebeat + Logstash + templates OpenSearch
+543: Log normaliser Python + AutoClassifier
+544: AgentPage 3 panneaux avec context alertes injecté
+545: Quick Actions manager (CRUD depuis Admin)
+546: AI Config editor (prompt, température, modèle)
+547: Framer Motion stagger animations sur dashboard
+548: docker-compose SIEM complet (8 services)
+549: Guide interactif JSX + Blueprint 22 sections
+550: Boot log animation sur login
+551: 3 design variants documentées
+552: 
+553: 10.3 Roadmap de fusion — 3 sprints
+554: Sprint
+555: Durée
+556: Tâches
+557: Priorité
+558: Sprint 1 — Sécurité
+559: 3 jours
+560: bcrypt + JWT réel + middleware auth + supprimer hardcoding + fix model name + supprimer fix_*.cjs
+561: CRITIQUE
+562: Sprint 2 — Architecture
+563: 5 jours
+564: Merger codebases sur src/ + React Router + AuthGuard réel + SQLite via better-sqlite3 + wire incidents↔alerts
+565: HAUTE
+566: Sprint 3 — Enrichissement
+567: 4 jours
+568: Porter Classified Terminal sur merged codebase + tests API (5 fichiers) + Playwright E2E (3 flows) + GeoIPMap dynamique
+569: HAUTE
+570: 
+571: 
+572: 11. Verdict Final — Contexte PFE
+573: 11.1 Lequel choisir pour la soutenance ?
+574: Pour la soutenance PFE, le Projet PFE développé en session est le meilleur choix de démo — pas le Blueprint Réel. Voici pourquoi :
+575: Critère jury
+576: Blueprint Réel
+577: Projet PFE (Session)
+578: Recommandation
+579: Démonstration visuelle 15 min
+580: Sobre, standard, peu mémorable
+581: Classified Terminal — saisit l'attention immédiatement
+582: AVANTAGE PFE
+583: Complexité architecturale expliquable
+584: Difficile à montrer sans code
+585: Blueprint 22 sections = slide par slide
+586: AVANTAGE PFE
+587: Démo live sans infrastructure
+588: Requiert PostgreSQL + Python env
+589: npm run dev — fonctionne en 30s
+590: AVANTAGE PFE
+591: Profondeur technique backend
+592: FastAPI layered = très professionnel
+593: Express monolithique = moins impressionnant
+594: AVANTAGE RÉEL
+595: IP Enrichment en direct
+596: Non implémenté
+597: Panel complet avec VT + AbuseIPDB + MITRE
+598: AVANTAGE PFE
+599: MITRE ATT&CK intégré
+600: Tags JSON stockés
+601: Badges violets cliquables + liens
+602: AVANTAGE PFE
+603: AI Agent interactif
+604: Contextuel, persisté, sanitizé
+605: 3 panneaux, 3 modèles, quick actions
+606: AVANTAGE PFE
+607: Questions du jury sur la sécurité
+608: Peut répondre avec du vrai code
+609: Doit admettre les lacunes + corriger Sprint 1
+610: AVANTAGE RÉEL
+611: Score prédit jury
+612: 75/100
+613: 83/100
+614: AVANTAGE PFE
+615: 
+616: 11.2 Score prédit avec corrections Sprint 1 appliquées
+617: Critère
+618: Poids
+619: Score actuel
+620: Score après Sprint 1
+621: Commentaire
+622: Complexité technique
+623: 30%
+624: 26/30
+625: 27/30
+626: SIEM pipeline + AI = haut niveau
+627: Fonctionnalité
+628: 25%
+629: 22/25
+630: 23/25
+631: Enrichissement IP = rare dans les PFE
+632: Qualité du code
+633: 20%
+634: 10/20
+635: 14/20
+636: Sprint 1 corrige les failles critiques
+637: Documentation
+638: 15%
+639: 14/15
+640: 14/15
+641: Blueprint exceptionnel
+642: Présentation
+643: 10%
+644: 9/10
+645: 9/10
+646: Design terminal impressionnant
+647: TOTAL
+648: 100%
+649: 81/100
+650: 87/100
+651: Passage assuré
+652: 
+653: 11.3 Message final
+654: Le Blueprint Réel et le Projet PFE ne sont pas en compétition — ils se complètent. Le Blueprint Réel apporte la rigueur d'ingénierie (vrai auth, vraie DB, vrais tests). Le Projet PFE apporte l'innovation visuelle (design system distinctif), la complétude SIEM (pipeline Filebeat-Logstash-OpenSearch), et la documentation qui permet de défendre chaque décision devant le jury.
+655: La stratégie gagnante : appliquer les 5 corrections critiques de sécurité du Sprint 1 sur le Projet PFE, et présenter le Blueprint Réel comme preuve que l'équipe comprend la vraie ingénierie — même si la démo live utilise la version PFE.
+656: 
+657: 
+658: MiniGuard SOC Platform — PFE 2025 — Formation Cybersécurité & SOC
+659: React + FastAPI + Wazuh + OpenSearch + Groq/Ollama/Gemini — 100% Free Stack
