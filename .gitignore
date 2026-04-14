@@ -20,3 +20,5 @@ playwright-report/
 scratch/
 .cursor/
 MiniSOC_Brand/
+docs/archive/
+*.zip
