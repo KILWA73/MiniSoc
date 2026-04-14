@@ -1,0 +1,125 @@
+name: MiniSOC Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      strict_dry_run:
+        description: "Run strict release checklist dry-run"
+        required: false
+        default: "false"
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          
+      - name: Install audit tools
+        run: |
+          pip install bandit pip-audit
+          
+      - name: Run Bandit
+        run: bandit -r backend/app
+
+      - name: Run pip-audit
+        run: pip-audit -r backend/requirements.txt
+
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt pytest httpx
+
+      - name: Run backend tests
+        run: PYTHONPATH=backend python -m pytest -q backend/tests
+
+  desktop-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Test Electron config
+        run: npm run test:electron-config
+      - name: Build desktop package directory
+        run: npm run desktop:build
+        
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm audit --audit-level=high
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Run frontend tests
+        run: npm run test
+      - name: Build artifact
+        run: npm run build
+
+  release-readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate release checksums (advisory)
+        run: npm run release:checksums
+      - name: Capture signing verification evidence (advisory)
+        run: npm run release:signing-evidence
+      - name: Run advisory release checklist
+        run: npm run release:checklist
+      - name: Run strict release checklist on tags
+        if: startsWith(github.ref, 'refs/tags/') || github.event.inputs.strict_dry_run == 'true'
+        run: |
+          if [ "${{ github.event.inputs.strict_dry_run }}" = "true" ]; then
+            node scripts/release-checklist.mjs --mode=strict --allow-missing-signing
+          else
+            node scripts/release-checklist.mjs --mode=strict
+          fi

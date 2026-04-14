@@ -1,0 +1,4 @@
+export const ADMIN_QUERY_STALE_TIME_MS = 30_000
+export const AUDIT_TABLE_MAX_HEIGHT = 760
+export const AUDIT_ROW_HEIGHT = 88
+export const AUDIT_ROW_EXPANDED_HEIGHT = 216
